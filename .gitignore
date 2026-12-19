@@ -1,0 +1,10 @@
+build/
+build-*/
+cmake-build-*/
+results/
+.vscode/
+.idea/
+__pycache__/
+*.o
+*.obj
+.DS_Store
