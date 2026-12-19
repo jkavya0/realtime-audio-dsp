@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }} / ${{ matrix.compiler }} / ${{ matrix.build }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, compiler: gcc, cxx: g++, build: Release, sanitize: OFF }
+          - { os: ubuntu-latest, compiler: clang, cxx: clang++, build: Release, sanitize: OFF }
+          - { os: ubuntu-latest, compiler: gcc, cxx: g++, build: Debug, sanitize: ON }
+          - { os: macos-latest, compiler: clang, cxx: clang++, build: Release, sanitize: OFF }
+          - { os: windows-latest, compiler: msvc, cxx: cl, build: Release, sanitize: OFF }
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        shell: bash
+        run: |
+          if [ "${{ matrix.os }}" = "windows-latest" ]; then
+            cmake -S . -B build -DRTDSP_SANITIZE=${{ matrix.sanitize }}
+          else
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build }} \
+                  -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DRTDSP_SANITIZE=${{ matrix.sanitize }}
+          fi
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build }} --parallel
+
+      - name: Test
+        run: ctest --test-dir build --build-config ${{ matrix.build }} --output-on-failure
+
+      - name: Run demo
+        if: matrix.os == 'ubuntu-latest' && matrix.build == 'Release' && matrix.compiler == 'gcc'
+        run: ./build/rtdsp_demo results && cat results/metrics.md >> "$GITHUB_STEP_SUMMARY"
