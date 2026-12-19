@@ -1,9 +1,5 @@
 # Real-Time Audio DSP in C++
 
-[![CI](https://github.com/jkavya0/realtime-audio-dsp/actions/workflows/ci.yml/badge.svg)](https://github.com/jkavya0/realtime-audio-dsp/actions/workflows/ci.yml)
-![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-
 A small C++17 library of real-time audio algorithms, written from scratch without external dependencies:
 
 - **Digital filters**: biquad IIR (lowpass, highpass, bandpass, notch, peaking EQ, shelves), Butterworth cascades and windowed-sinc FIR filters
