@@ -205,11 +205,3 @@ Each tool prints the time per block and the CPU load.
   start of double-talk.
 - Everything is floating point. A fixed-point version would be needed for many DSP and
   embedded targets.
-
-## References
-
-- R. Bristow-Johnson, Cookbook formulae for audio EQ biquad filter coefficients
-- Y. Ephraim and D. Malah, Speech enhancement using a minimum mean-square error short-time
-  spectral amplitude estimator, IEEE Trans. ASSP, 1984
-- S. Haykin, Adaptive Filter Theory
-- A. V. Oppenheim and R. W. Schafer, Discrete-Time Signal Processing
